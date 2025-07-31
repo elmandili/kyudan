@@ -1,0 +1,43 @@
+<nav>
+    <a onclick="window.location.href = '/'">Home </a>
+    <a onclick="window.location.href = '/aikido'">Aikido </a>
+    <a onclick="window.location.href = '/jodo'">Jodo </a>
+    <a onclick="window.location.href = '/iaido'">Iaido </a>
+    <a onclick="window.location.href = '/finals'">Finals </a>
+    <!-- <a onclick="window.location.href = '/admin'">Admin </a> -->
+    
+</nav>
+
+<style>
+    nav { 
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: var(--main_light_color);
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    nav a {
+        margin: 20px 0px;
+        text-decoration: none;
+        color: var(--dark_text_color);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 30px;
+        transition: 0.5s;
+        cursor: pointer;
+    }
+
+    nav a:hover {
+        background-color: var(--main_dark_color);
+        color: var(--light_text_color);
+        transform: translateY(10px);
+        transition: 0.5s;
+    }
+</style>

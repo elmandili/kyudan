@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <%- include('partials/navbar.ejs') %>
+        <main id="tech_main">
+            <section id="tech_section" style="margin-top: 50px; padding: 50px;">
+                <% techniques.forEach((tech, i)=> { %>
+                    <div onclick="window.location.href += '/<%= tech.title %>'" class="tech">
+                        <h1><%= tech.title %></h1>
+                        <video src="<%= tech.video_link %>"></video>
+                        
+                    </div>
+                    <% }) %>
+            </section>
+
+        </main>
+        <%- include('partials/footer.ejs') %>
+</body>
+
+<style>
+    #tech_section {
+        margin-top: 50px;
+        padding: 50px;
+        display: flex;
+        gap: 20px;
+    }
+
+    .tech {
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        padding: 20px;
+        cursor: pointer;
+        transition: 0.5s;
+    }
+
+    .tech:hover {
+        transform: translateY(-10px);
+    }
+
+    .tech video {
+        width: 80%;
+        border-radius: 12px;
+    }
+</style>
+
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <%- include('partials/navbar.ejs') %>
+        <% if (finals) { %>
+            <main>
+                <section id="finals_section">
+                    <% finals.forEach((final, i)=> { %>
+                        <div class="final_block"
+                            onclick="window.location.href += '/<%= final.competition_name %>/<%= final.date %>'">
+                            <h1>
+                                <%= final.competition_name %>
+                            </h1>
+                            <h3>
+                                <%= new Date(final.date).toLocaleDateString('en-GB') %>
+                            </h3>
+                        </div>
+                        <% }) %>
+                </section>
+
+            </main>
+            <% } %>
+
+                <% if (final) { %>
+                    <main>
+                        <section id="final_show">
+                            <h1>
+                                <%= final.competition_name %>
+                            </h1>
+                            <select name="" id="">
+                                <option value="">Aikido</option>
+                                <option value="">Jodo</option>
+                                <option value="">Iaido</option>
+                            </select>
+                            <div class="game_show">
+                                <h2>1st Place Game Aikido</h2>
+                                <video controls>
+                                    <source src="<%= final.first_place_link_aikido %>" type="video/mp4">
+                                    not supported in your browser
+                                </video>
+                            </div>
+
+                            <div class="game_show">
+                                <h2>Third Place Game Aikido</h2>
+                                <video controls>
+                                    <source src="<%= final.third_place_link_aikido %>" type="video/mp4">
+                                    not supported in your browser
+                                </video>
+                            </div>
+                            <div class="game_show">
+                                <h2>1st Place Game Jodo</h2>
+                                <video controls>
+                                    <source src="<%= final.first_place_link_jodo %>" type="video/mp4">
+                                    not supported in your browser
+                                </video>
+                            </div>
+
+                            <div class="game_show">
+                                <h2>Third Place Game Jodo</h2>
+                                <video controls>
+                                    <source src="<%= final.third_place_link_jodo %>" type="video/mp4">
+                                    not supported in your browser
+                                </video>
+                            </div>
+                            <div class="game_show">
+                                <h2>1st Place Game Iaido</h2>
+                                <video controls>
+                                    <source src="<%= final.first_place_link_iaido %>" type="video/mp4">
+                                    not supported in your browser
+                                </video>
+                            </div>
+
+                            <div class="game_show">
+                                <h2>Third Place Game Iaido</h2>
+                                <video controls>
+                                    <source src="<%= final.third_place_link_iaido %>" type="video/mp4">
+                                    not supported in your browser
+                                </video>
+                            </div>
+
+                        </section>
+                    </main>
+
+                    <% } %>
+
+        <%- include('partials/footer.ejs') %>
+</body>
+
+<style>
+    #finals_section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .final_block {
+        background-color: var(--main_dark_color);
+        color: white;
+        padding: 20px;
+        cursor: pointer;
+        width: 50%;
+        transition: 0.5s;
+        font-family: cursive;
+        border-radius: 12px;
+    }
+
+    .final_block:hover {
+        transform: translateX(-5px);
+    }
+
+
+
+    /* FINAL SHOW */
+    #final_show {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: cursive;
+        gap: 40px;
+    }
+
+    #final_show h1 {
+        font-size: 100px;
+    }
+
+    .game_show {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        background-color: var(--main_dark_color);
+        padding: 20px;
+        color: white;
+        border-radius: 12px;
+    }
+
+    .game_show > video {
+        border-radius: 12px;
+        width: 100%;
+    }
+</style>
+
+</html>
