@@ -8,8 +8,18 @@ route.get('/', async (req,res) => {
     res.render('home');
 })
 
+// ADMIN ROUTING
 route.get('/admin', async (req,res)=> {
-    res.render('admin/admin');
+    res.redirect('/admin/techniques');
+})
+
+route.get('/admin/techniques', (reeq,res)=>{
+    res.render('admin/techniques');
+})
+
+route.get('/admin/finals', async(req,res)=>{
+    const finals = await final_model.find();
+    res.render('admin/finals', {finals});
 })
 
 // AIKDO TEACHING
@@ -41,7 +51,7 @@ route.get('/jodo', async (req,res) => {
 
 route.get('/jodo/:level', async (req,res)=>{
     const level = req.params.level
-    const techniques = await tech_model.find({level: level})
+    const techniques = await tech_model.find({level: level, category: "jodo"})
     res.render('techniques', {level, category: "jodo", techniques})
 })
 

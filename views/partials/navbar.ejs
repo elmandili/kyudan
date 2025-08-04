@@ -4,21 +4,23 @@
     <a onclick="window.location.href = '/jodo'">Jodo </a>
     <a onclick="window.location.href = '/iaido'">Iaido </a>
     <a onclick="window.location.href = '/finals'">Finals </a>
-    <!-- <a onclick="window.location.href = '/admin'">Admin </a> -->
+    <a onclick="window.location.href = '/admin'">Admin </a>
     
 </nav>
 
 <style>
     nav { 
-        position: absolute;
+        position: fixed;
         top: 0;
         left: 50%;
         transform: translateX(-50%);
         background-color: var(--main_light_color);
         height: 50px;
+        width: 100%;
         display: flex;
         justify-content: center;
         align-items: center;
+        z-index: 2;
     }
 
     nav a {

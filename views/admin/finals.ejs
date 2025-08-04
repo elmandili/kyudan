@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <%- include('navbar.ejs') %>
+        <main>
+            <section id="final_form_section">
+                <form id="final_form" action="/api/final/create" method="post" enctype="multipart/form-data">
+                    <input type="datetime-local" name="date" class="competition_date" placeholder="Input the time">
+                    <input type="text" name="competition_name" id="competition_name_input"
+                        placeholder="competition name">
+                    <span>Aikido</span>
+                    <label>
+                        Final
+                        <input type="file" name="first_place_aikido" id="first_place_aikido_input" hidden>
+                    </label>
+
+                    <label>
+                        Ranking
+                        <input type="file" name="third_place_aikido" id="third_place_aikido_input" hidden>
+                    </label>
+                    <span>Jodo</span>
+                    <label>
+                        Final
+                        <input type="file" name="first_place_jodo" id="first_place_jodo_input" hidden>
+                    </label>
+                    <label>
+                        Ranking
+                        <input type="file" name="third_place_jodo" id="third_place_jodo_input" hidden>
+                    </label>
+                    <span>Iaido</span>
+                    <label>
+                        Final
+                        <input type="file" name="first_place_iaido" id="first_place_iaido_input" hidden>
+                    </label>
+                    <label>
+                        Ranking
+                        <input type="file" name="third_place_iaido" id="third_place_iaido_input" hidden>
+                    </label>
+                    <input type="submit" value="Create Final">
+                </form>
+            </section>
+
+            <section id="finals_section">
+                <% finals.forEach((final, i)=> { %>
+                    <div class="final_block">
+                        <div>
+                            <h1>
+                                <%= final.competition_name %>
+                            </h1>
+                            <h2>
+                                <%= new Date(final.date).toLocaleDateString('en-GB', { day: '2-digit' , month: 'long' ,
+                                    year: 'numeric' }) %>
+                            </h2>
+
+                        </div>
+                        <div>
+                            <button onclick="Remove_Final('<%= final._id %>')">del</button>
+                        </div>
+                    </div>
+                    <% }) %>
+            </section>
+
+
+        </main>
+        <%- include('footer.ejs') %>
+</body>
+
+<style>
+    #final_form_section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        /* Two equal-width columns */
+        gap: 16px;
+        width: 80%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+
+    input[type="text"],
+    input[type="datetime-local"] {
+        height: 50px;
+        margin: 10px;
+        font-family: cursive;
+        border-radius: 12px;
+        text-align: center;
+        border: none;
+        border-bottom: 4px solid black;
+    }
+
+    label {
+        background-color: white;
+        border-radius: 12px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 50px;
+        margin: 10px;
+        border: none;
+        border-bottom: 4px solid black;
+    }
+
+    input[type="submit"] {
+        grid-column: span 2;
+        height: 50px;
+        border-radius: 12px;
+        border: none;
+        background-color: var(--main_dark_color);
+        color: white;
+        font-family: cursive;
+        cursor: pointer;
+        /* This stretches the submit button */
+    }
+
+    form span {
+        grid-column: span 2;
+        text-align: center;
+        width: 100%;
+        border-bottom: 1px solid black;
+        padding: 10px;
+    }
+
+    #finals_section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: cursive;
+    }
+
+    .final_block {
+        background-color: white;
+        border: none;
+        border-bottom: 4px solid black;
+        border-radius: 12px;
+        margin: 10px;
+        padding: 20px;
+    }
+</style>
+
+<script>
+    flatpickr(".competition_date", {});
+</script>
+<script type="module" src="/js/admin/finals.js"></script>
+
+
+</html>
